@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator</title>
+<style>
+    body {
+        background: #13051a;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .calculator {
+        background: #fff;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0px 10px 25px rgba(78, 14, 14, 0.1);
+        width: 280px;
+        text-align: center;
+    }
+    .calculator h3 {
+        margin: 0 0 12px;
+        font-size: 20px;
+        color: #221669;
+    }
+    input {
+        width: 90%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+        border: 2px solid #b88bff;
+        font-size: 20px;
+        text-align: right;
+        outline: none;
+        background: #f5edff;
+    }
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+    button {
+        padding: 15px;
+        border: none;
+        border-radius: 12px;
+        background: #d2b3ff;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    button:hover {
+        background: #b68cff;
+    }
+    .equal {
+        background: #8635ff;
+        color: #fff;
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <h3>CALCULATOR</h3>
+    <input type="text" placeholder="0" id="display" disabled>
+
+    <div class="buttons">
+        <button onclick="clearDisplay()">C</button>
+        <button onclick="percent()">%</button>
+        <button onclick="backspace()">⌫</button>
+        <button onclick="press('/')">÷</button>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('*')">×</button>
+        
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('-')">−</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('+')">+</button>
+
+        <button onclick="press('00')">00</button>
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+    function percent() {
+    let display = document.getElementById('display');
+    if(display.value !== "") {
+        display.value = parseFloat(display.value) / 100;
+    }
+}
+function backspace() {
+    let display = document.getElementById('display');
+    display.value = display.value.slice(0, -1);
+}
+
+    function press(val) {
+        document.getElementById('display').value += val;
+    }
+    function clearDisplay() {
+        document.getElementById('display').value = '';
+    }
+    function calculate() {
+        try {
+            let result = eval(document.getElementById('display').value);
+            document.getElementById('display').value = result;
+        } catch {
+            document.getElementById('display').value = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
